@@ -1,0 +1,35 @@
+# Node modules
+node_modules/
+
+# Build output
+dist/
+build/
+out/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test coverage reports
+coverage/
+
+# Compiled JavaScript (if not outputting to a dedicated `dist` folder)
+*.js
+!src/**/*.js # Exclude .js files in src if you are maintaining both .ts and .js files there (less common)
+*.map
+
+# TypeScript cache
+.tsbuildinfo

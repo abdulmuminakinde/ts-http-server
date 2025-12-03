@@ -22,6 +22,7 @@ app.use(
   middlewareMetricsInc,
   express.static(path.join(__dirname, "src/app")),
 );
+app.use(express.json());
 
 app.listen(PORT, () => {
   console.log(`Server is runnig at http://localhost:${PORT}`);

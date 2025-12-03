@@ -6,23 +6,12 @@ export async function handlerValidateChirp(req: Request, res: Response) {
     body: string;
   };
 
-  let body = "";
+  const params: parameters = req.body;
 
-  req.on("data", (chunk) => {
-    body += chunk;
-  });
+  if (params.body.length > 140) {
+    respondWithError(res, 400, "Chirp is too long");
+    return;
+  }
 
-  let params: parameters;
-  req.on("end", () => {
-    try {
-      params = JSON.parse(body);
-      if (params.body.length > 140) {
-        respondWithError(res, 400, "Chirp is too long");
-      } else {
-        respondwithJSON(res, 200, { valid: true });
-      }
-    } catch (error) {
-      respondWithError(res, 400, "Something went wrong");
-    }
-  });
+  respondwithJSON(res, 200, { valid: true });
 }

@@ -8,6 +8,7 @@ import {
 import { handlerReadiness } from "./api/readiness.js";
 import { handlerMetrics } from "./api/metrics.js";
 import { handlerResetHits } from "./api/reset.js";
+import { handlerValidateChirp } from "./api/validate.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(dirname(__filename));
@@ -29,3 +30,4 @@ app.listen(PORT, () => {
 app.get("/api/healthz", handlerReadiness);
 app.get("/admin/metrics", handlerMetrics);
 app.post("/admin/reset", handlerResetHits);
+app.post("/api/validate_chirp", handlerValidateChirp);
